@@ -1,10 +1,15 @@
 :root {
   color-scheme: light;
-  --paper: #fbf5df;
-  --ink: #29251c;
-  --green: #303e30;
-  --red: #782e38;
-  --rule: #b7aa86;
+  --page-background: #e2a9f1;
+  --paper: #fbf0fd;
+  --ink: #262139;
+  --masthead-background: #202357;
+  --catalogue-accent: #e13c72;
+  --catalogue-accent-text: #8b204b;
+  --catalogue-accent-label: #fff;
+  --rule: #aa8bb6;
+  --media-background: #f0def5;
+  --muted-ink: #584561;
 }
 
 * {
@@ -15,13 +20,13 @@ body {
   margin: 0;
   padding: 29px 16px;
   color: var(--ink);
-  background-color: #ddd4b9;
-  background-image: repeating-linear-gradient(135deg, #d7cdb0 0 1px, transparent 1px 5px);
+  background-color: var(--page-background);
+  background-image: repeating-linear-gradient(135deg, #d7a0e6 0 1px, transparent 1px 5px);
   font: 17px/1.5 Georgia, "Times New Roman", serif;
 }
 
 a {
-  color: #73303a;
+  color: var(--masthead-background);
   text-underline-offset: 0.14em;
 }
 
@@ -30,8 +35,8 @@ a:visited {
 }
 
 a:hover {
-  color: #3b1723;
-  background: #eee1bc;
+  color: #351e4d;
+  background: #eed4f5;
 }
 
 a:focus-visible {
@@ -43,15 +48,49 @@ a:focus-visible {
   max-width: 940px;
   margin: 0 auto;
   padding: 9px;
-  border: 1px solid #7b6e51;
+  border: 1px solid #735780;
   background: var(--paper);
-  box-shadow: 3px 3px #76684b44;
+  box-shadow: 3px 3px #73578044;
+}
+
+/* Shared layout and typography */
+
+h1 {
+  margin: 8px 0 7px;
+  font: normal clamp(31px, 5.5vw, 53px)/1.02 "Times New Roman", serif;
+}
+
+.motto {
+  font-style: italic;
+}
+
+main h2 {
+  margin: 0 0 9px;
+  color: var(--catalogue-accent-text);
+  font: normal 29px/1.15 "Times New Roman", serif;
+}
+
+main p {
+  margin: 0 0 10px;
+}
+
+main p:last-child,
+.notice-body p:last-child {
+  margin-bottom: 0;
+}
+
+.illustration img,
+.record-media img,
+.record-map-link img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .masthead {
-  border: 4px double #e1d2a7;
-  background: var(--green);
-  color: #fff3d0;
+  border: 4px double var(--page-background);
+  background: var(--masthead-background);
+  color: var(--paper);
 }
 
 .masthead-inner {
@@ -76,7 +115,7 @@ a:focus-visible {
 }
 
 .masthead-kicker {
-  color: #ecdaa9;
+  color: var(--page-background);
   font: bold 11px/1.5 Verdana, sans-serif;
   letter-spacing: .16em;
   text-transform: uppercase;
@@ -86,14 +125,56 @@ a:focus-visible {
   padding-inline: .4em;
 }
 
-h1 {
-  margin: 8px 0 7px;
-  font: normal clamp(31px, 5.5vw, 53px)/1.02 "Times New Roman", serif;
+.record-masthead {
+  gap: 18px;
+  padding-block: 16px;
 }
 
-.motto {
-  font-style: italic;
+.record-masthead .fountain {
+  flex: none;
+  width: 36px;
 }
+
+.record-masthead p {
+  margin: 0;
+  font: normal clamp(22px, 4.5vw, 34px)/1.1 "Times New Roman", serif;
+}
+
+.record-masthead a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.record-masthead a:hover {
+  background: transparent;
+  text-decoration: underline;
+}
+
+.box {
+  border: 1px solid var(--rule);
+  background: #f3e1f7;
+}
+
+.box > h2 {
+  margin: 0;
+  padding: 6px 11px;
+  background: var(--catalogue-accent);
+  color: var(--catalogue-accent-label);
+  font: bold 16px/1.35 Georgia, serif;
+}
+
+footer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 5px 16px;
+  padding: 10px 14px;
+  border-top: 3px double var(--rule);
+  background: #efdbf5;
+  font-size: 14px;
+}
+
+/* Homepage */
 
 .page-body {
   display: grid;
@@ -103,32 +184,24 @@ h1 {
   padding: 26px 23px 29px;
 }
 
-.box {
-  margin: 0 0 18px;
-  border: 1px solid var(--rule);
-  background: #f2e8cb;
+.sidebar {
+  display: grid;
+  gap: 18px;
+  align-items: start;
 }
 
-.box h2 {
-  margin: 0;
-  padding: 6px 11px;
-  background: var(--red);
-  color: #fff4d9;
-  font: bold 16px/1.35 Georgia, serif;
-}
-
-nav ul {
+.sidebar nav ul {
   margin: 0;
   padding: 9px 10px 10px 30px;
   list-style-type: square;
 }
 
-nav li {
+.sidebar nav li {
   margin: 4px 0;
 }
 
-nav li::marker {
-  color: var(--red);
+.sidebar nav li::marker {
+  color: var(--catalogue-accent-text);
 }
 
 .notice-body {
@@ -141,32 +214,17 @@ nav li::marker {
 }
 
 .notice-body .notice-status {
-  margin-bottom: 0;
   font-style: italic;
 }
 
-main section {
+.intro {
   display: flow-root;
 }
 
-main section + section {
+.home-content > section + section {
   border-top: 3px double var(--rule);
   margin-top: 19px;
   padding-top: 15px;
-}
-
-main h2 {
-  margin: 0 0 9px;
-  color: var(--red);
-  font: normal 29px/1.15 "Times New Roman", serif;
-}
-
-main p {
-  margin: 0 0 10px;
-}
-
-main p:last-child {
-  margin-bottom: 0;
 }
 
 .illustration {
@@ -175,26 +233,158 @@ main p:last-child {
   margin: 3px 0 8px 16px;
   padding: 3px;
   border: 1px solid var(--rule);
-  background: #f3e6c6;
+  background: var(--media-background);
 }
 
 .illustration img {
-  display: block;
-  width: 100%;
-  height: auto;
   mix-blend-mode: multiply;
 }
 
-footer {
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 5px 16px;
-  padding: 10px 14px;
-  border-top: 3px double var(--rule);
-  background: #eee4c7;
+.site-records {
+  margin-top: 14px;
+}
+
+.site-records h3 {
+  margin: 0 0 4px;
+  font: bold 17px/1.4 Georgia, serif;
+}
+
+.site-records ul {
+  margin: 0;
+  padding-left: 23px;
+  list-style: square;
+}
+
+.site-record-type {
+  display: inline-block;
+  color: var(--muted-ink);
   font-size: 14px;
 }
+
+/* Catalogue records */
+
+.record-page {
+  padding: 18px clamp(12px, 3vw, 26px) 26px;
+}
+
+.record-path {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  font-size: 15px;
+}
+
+.record-heading {
+  margin: 15px 0 21px;
+  padding: 12px 0 14px;
+  border-block: 3px double var(--rule);
+}
+
+.record-heading h1 {
+  font-size: clamp(32px, 5.5vw, 49px);
+}
+
+.record-heading p {
+  margin: 0;
+}
+
+.record-type {
+  display: inline-block;
+  padding: 4px 8px;
+  background: var(--catalogue-accent);
+  color: var(--catalogue-accent-label);
+  font: bold 11px/1.3 Verdana, sans-serif;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.record-status {
+  color: var(--muted-ink);
+  font-size: 15px;
+  font-style: italic;
+}
+
+.record-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 251px;
+  align-items: start;
+  gap: 24px;
+}
+
+.record-media {
+  margin: 0;
+  padding: 6px;
+  border: 1px solid var(--rule);
+  background: var(--media-background);
+}
+
+.record-media figcaption {
+  padding: 6px 5px 2px;
+  font-size: 14px;
+}
+
+.record-notes {
+  margin-top: 18px;
+}
+
+.record-details dl {
+  margin: 0;
+  padding: 8px 12px 0;
+  font-size: 15px;
+}
+
+.record-details dt {
+  color: var(--catalogue-accent-text);
+  font-weight: bold;
+}
+
+.record-details dd {
+  margin: 0 0 7px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.record-id {
+  font-family: "Courier New", monospace;
+}
+
+.record-map {
+  margin: 10px 12px 12px;
+}
+
+.record-map-link {
+  display: block;
+  position: relative;
+  border: 1px solid var(--rule);
+}
+
+/* Pin position as percentages of this map image, measured from its top left. */
+.port-adelaide-map {
+  --pin-top: 61.87%;
+  --pin-left: 47.09%;
+}
+
+.record-map-link::after {
+  position: absolute;
+  top: var(--pin-top, 50%);
+  left: var(--pin-left, 50%);
+  width: 17px;
+  height: 17px;
+  transform: translate(-50%, -85%) rotate(-45deg);
+  border: 1px solid var(--catalogue-accent-text);
+  border-radius: 50% 50% 50% 0;
+  background: radial-gradient(circle, var(--paper) 0 3px, var(--catalogue-accent) 3.5px);
+  box-shadow: -1px 2px 2px #26213955;
+  content: "";
+}
+
+.record-map figcaption {
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+/* Narrow layouts */
 
 @media (max-width: 720px) {
   .page-body {
@@ -208,14 +398,24 @@ footer {
   }
 }
 
+@media (max-width: 640px) {
+  .record-layout {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+}
+
 @media (max-width: 560px) {
   body {
     padding: 10px 8px;
   }
 
   .masthead-inner {
-    gap: 12px;
     padding: 16px 9px;
+  }
+
+  .masthead-inner:not(.record-masthead) {
+    gap: 12px;
   }
 
   .fountain {
@@ -236,14 +436,8 @@ footer {
   }
 
   .sidebar {
-    display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 8px;
-    align-items: start;
-  }
-
-  .box {
-    margin: 0;
   }
 }
 
